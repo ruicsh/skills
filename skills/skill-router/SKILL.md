@@ -1,0 +1,33 @@
+---
+name: skill-router
+description: Routes a request to the matching skill. Use at the start of a task, when the work changes shape, or when asked which skill or workflow applies. Use when requirements are unclear, when a change crosses planning, implementation, review, or release stages, or when you need to decide between similar skills.
+---
+
+# Skill router
+
+Pick one entry per task. Load the skill with the `skill` tool. Re-route when the task changes shape.
+
+| Intent | Skills |
+| --- | --- |
+| Feature / new functionality | `spec-driven-development`, then `incremental-implementation` + `test-driven-development` |
+| Planning / task breakdown | `plan` (writes `tasks/plan.md`; delegates method to `planning-and-task-breakdown`) |
+| Execute an existing plan or spec | `build` |
+| Bug, failing test, unexpected behavior | `debugging-and-error-recovery` |
+| Code review | `review` (wraps `code-review-and-quality`) |
+| Refactor / simplify | `code-simplification` |
+| API or interface design | `api-and-interface-design` |
+| UI work | `frontend-ui-engineering` |
+| Security-sensitive change | `security-and-hardening` |
+| Performance issue | `performance-optimization` |
+| Release / deploy | `ship` (fan-out, then go/no-go + rollback). `shipping-and-launch` holds the checklist alone. |
+| Requirements gathering | `interview-me` |
+| Unfamiliar codebase or high-stakes change | `doubt-driven-development` |
+| Commit / split a working tree | `commit` |
+| Branch / versioning / changelog | `git-workflow-and-versioning` |
+
+## Rules
+
+- Load every skill a row names when the row applies, in the order shown.
+- Two rows can apply at once. Load both, but not overlapping reviewers in one pass — `ship` already fans out to a review subagent, so skip a separate `review` alongside it.
+- Prefer the specific skill over the generic one. The router picks the entry point, not the whole plan.
+- Do not load a skill that cannot change the current step's behavior.
