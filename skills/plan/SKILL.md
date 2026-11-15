@@ -1,0 +1,51 @@
+---
+name: plan
+description: Turns a spec into `tasks/plan.md` — ordered tasks with acceptance criteria, sized for the `build` skill. Use when the user says "plan", "make a plan", "break this into tasks", or "what are the steps". Use before implementation when the work spans more than one file or session. Writes the plan only; never implements.
+---
+
+Load `planning-and-task-breakdown` for the decomposition. This skill owns the **output format**; that skill owns the
+method. Do not restate its heuristics, and do not write code, tests, or source changes.
+
+The result is consumed by the `build` skill. Read its expectations before writing: unchecked boxes, acceptance criteria
+per task, dependency order.
+
+## Plan
+
+1. **Require a spec.** Accept only `SPEC.md`, a root-level `SPEC-<change>.md`, `docs/SPEC.md`, or a file under `spec/`.
+   A README does not count. No spec: load `interview-me` to resolve requirements one question at a time, then
+   `spec-driven-development` to write it. Do not invent requirements and do not plan from a chat summary alone.
+2. **Read read-only.** Existing code, patterns, types, tests, and build/test commands. No edits in this phase.
+3. **Decompose** per `planning-and-task-breakdown`, in dependency order.
+4. **Flag risk.** Any task touching auth, permissions, payments, destructive migrations, deploys, or secrets is marked
+   high risk. Say so in the plan instead of letting `build` hit it mid-flight. Load `doubt-driven-development` for
+   high-risk plans.
+5. **Write `tasks/plan.md`,** then present it and stop.
+
+If `tasks/plan.md` exists, reuse it only when its `Source spec:` line matches the selected spec. Otherwise ask before
+replacing it.
+
+Do not commit on your own. `build` lands the plan as its own commit before execution. Commit only when the user
+explicitly asks, then use the `commit` skill.
+
+## Format
+
+```
+Source spec: <path>
+
+# <Change title>
+
+- [ ] T1 — <imperative title>
+  - Acceptance: <observable outcome a test or command can check>
+  - Files: <expected paths>
+  - Risk: normal | high — <reason>
+```
+
+Rules:
+
+- One task must be implementable, testable, and verifiable in a single focused session. Split anything larger.
+- Acceptance criteria are observable. "Works correctly" is not a criterion.
+- Mark tasks with no behavioral surface (docs, config, static content) as `Acceptance: none — no test applies`.
+  `build` must not invent a test for them.
+- Name shared prerequisites first; note where tasks are independent enough to run in parallel.
+- No time estimates, no owner columns, no task counts that pad the list.
+- Keep the plan short enough to read in one screen. Prefer 3-7 tasks over 20.
