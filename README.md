@@ -18,12 +18,22 @@ npx skills add https://github.com/ruicsh/skills --skill commit
 
 | Skill | Description |
 | --- | --- |
+| [`build`](./skills/build/SKILL.md) | Implement a plan task-by-task under TDD, one commit per task. |
 | [`commit`](./skills/commit/SKILL.md) | Commit the working tree as logical Conventional Commits. |
 | [`review`](./skills/review/SKILL.md) | Review changes across correctness, readability, architecture, security, and performance without editing files. |
 
 Skills live in `skills/<name>/SKILL.md`. Group related skills under a category (`skills/<category>/<name>/SKILL.md`) when the set grows.
 
 ## Dependencies
+
+`build` builds on skills from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills):
+
+- [`incremental-implementation`](https://github.com/addyosmani/agent-skills) — always loaded by `build`
+- [`test-driven-development`](https://github.com/addyosmani/agent-skills) — always loaded by `build`
+- [`planning-and-task-breakdown`](https://github.com/addyosmani/agent-skills) — loaded when `tasks/plan.md` must be generated
+- [`spec-driven-development`](https://github.com/addyosmani/agent-skills) — loaded when no spec exists yet
+- [`debugging-and-error-recovery`](https://github.com/addyosmani/agent-skills) — loaded when a test or build will not go green
+- [`doubt-driven-development`](https://github.com/addyosmani/agent-skills) — loaded before high-risk or irreversible tasks
 
 `review` builds on skills from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills):
 
@@ -32,6 +42,12 @@ Skills live in `skills/<name>/SKILL.md`. Group related skills under a category (
 - [`performance-optimization`](https://github.com/addyosmani/agent-skills) — loaded when performance is relevant
 
 Install them alongside this bundle:
+
+```bash
+npx skills add addyosmani/agent-skills --skill incremental-implementation --skill test-driven-development --skill planning-and-task-breakdown --skill spec-driven-development --skill debugging-and-error-recovery --skill doubt-driven-development
+```
+
+Install the review dependencies:
 
 ```bash
 npx skills add addyosmani/agent-skills --skill code-review-and-quality --skill security-and-hardening --skill performance-optimization
