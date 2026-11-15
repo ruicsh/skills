@@ -7,7 +7,7 @@ Load the `code-review-and-quality` skill.
 
 Review only — do not edit, stage, commit, or otherwise modify files. Report findings and let the user apply fixes.
 
-Scope: `$ARGUMENTS`. If empty, review the staged and unstaged changes (`git diff HEAD`).
+Scope: the paths or diff the user names. If empty, review the staged and unstaged changes (`git diff HEAD`).
 
 Cover all five axes:
 
