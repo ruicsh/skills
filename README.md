@@ -18,6 +18,7 @@ npx skills add https://github.com/ruicsh/skills --skill commit
 
 | Skill | Description |
 | --- | --- |
+| [`skill-router`](./skills/skill-router/SKILL.md) | Route a request to the matching skill or workflow. |
 | [`plan`](./skills/plan/SKILL.md) | Turn a spec into `tasks/plan.md` — ordered tasks with acceptance criteria, ready for `build`. |
 | [`build`](./skills/build/SKILL.md) | Implement a plan task-by-task under TDD, one commit per task. |
 | [`commit`](./skills/commit/SKILL.md) | Commit the working tree as logical Conventional Commits. |
@@ -25,7 +26,7 @@ npx skills add https://github.com/ruicsh/skills --skill commit
 | [`ship`](./skills/ship/SKILL.md) | Fan out to review, security, and test passes, then merge them into one go/no-go decision with a rollback plan. |
 | [`terse-voice`](./skills/terse-voice/SKILL.md) | Reply style: terse, answer first, every technical fact kept. |
 
-Typical order: `plan` → `build` → `review` → `ship` → `commit`.
+Typical order: `skill-router` (pick an entry point) → `plan` → `build` → `review` → `ship` → `commit`.
 
 Skills live in `skills/<name>/SKILL.md`. Group related skills under a category (`skills/<category>/<name>/SKILL.md`) when the set grows.
 
