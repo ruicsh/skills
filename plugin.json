@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ruicsh-skills",
+  "version": "0.1.0",
+  "description": "Personal agent skills for committing work and reviewing changes.",
+  "author": {
+    "name": "ruicsh",
+    "url": "https://github.com/ruicsh"
+  },
+  "homepage": "https://github.com/ruicsh/skills",
+  "repository": "https://github.com/ruicsh/skills",
+  "license": "MIT",
+  "keywords": ["skills", "commit", "review", "conventional-commits"]
+}
