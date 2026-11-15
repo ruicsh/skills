@@ -23,6 +23,7 @@ npx skills add https://github.com/ruicsh/skills --skill commit
 | [`commit`](./skills/commit/SKILL.md) | Commit the working tree as logical Conventional Commits. |
 | [`review`](./skills/review/SKILL.md) | Review changes across correctness, readability, architecture, security, and performance without editing files. |
 | [`ship`](./skills/ship/SKILL.md) | Fan out to review, security, and test passes, then merge them into one go/no-go decision with a rollback plan. |
+| [`terse-voice`](./skills/terse-voice/SKILL.md) | Reply style: terse, answer first, every technical fact kept. |
 
 Typical order: `plan` → `build` → `review` → `ship` → `commit`.
 
