@@ -18,14 +18,16 @@ between tasks. Anything the user says other than `auto` or `all` means single-ta
 
 ## Plan
 
-Both modes work from `tasks/plan.md`: tasks as unchecked boxes, each with acceptance criteria. `auto` generates it
-when missing. A task is done when its box is checked and its commit has landed.
+Both modes work from `tasks/plan.md`: tasks as unchecked boxes, each with acceptance criteria. The `plan` skill owns
+that file and its format — load it rather than writing a plan yourself. A task is done when its box is checked and its
+commit has landed.
 
 ## Default: one task
 
-Take the next unchecked task from `tasks/plan.md`, then:
+If `tasks/plan.md` is missing, load the `plan` skill. If its `Source spec:` line does not match the spec at hand, stop
+and ask before reusing it. Then take the next unchecked task and:
 
-1. Read its acceptance criteria.
+1. Read the task's `Acceptance:` line.
 2. Load relevant context: existing code, patterns, types.
 3. Run the test suite. If it is not green, stop and report — never build on a red baseline.
 4. Run the RED/GREEN loop from `test-driven-development` for the expected behavior.
@@ -38,15 +40,13 @@ Take the next unchecked task from `tasks/plan.md`, then:
 
 Every task still earns a passing test and its own commit. Verification never gets dropped.
 
-1. **Require a spec.** Accept only `SPEC.md`, a root-level `SPEC-<change>.md`, `docs/SPEC.md`, or a file under
-   `spec/`. A README does not count. If none exists, stop and ask the user to load the `spec-driven-development`
-   skill first — do not invent requirements.
+1. **Require a spec.** Accept the same spec locations as the `plan` skill. A README does not count. If none exists,
+   stop and ask the user to load the `spec-driven-development` skill first — do not invent requirements.
 2. **Establish a clean baseline.** Run `git status --porcelain`. If uncommitted changes exist outside planning
    artifacts (`SPEC*.md`, `docs/SPEC.md`, `spec/*`, `tasks/plan.md`), stop and ask the user how to handle them.
    Run the test suite too. If it is red, stop and report.
-3. **Plan if needed.** If `tasks/plan.md` is missing, load `planning-and-task-breakdown` to generate it and record
-   `Source spec: <path>` at the top. Reuse an existing plan only when that line matches the selected spec;
-   otherwise ask before replacing it.
+3. **Plan if needed.** Load the `plan` skill when `tasks/plan.md` is missing or its `Source spec:` line does not match
+   the selected spec. Do not write the plan inline, and do not plan from the chat history alone.
 4. **Single checkpoint.** Present the plan and wait for an unambiguous affirmative. Hedge answers are not approval.
    Commit a generated `tasks/plan.md` separately, before execution starts.
 5. **Execute in dependency order.** Run the same loop as the single-task mode for each task. Stage only the files
