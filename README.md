@@ -18,8 +18,10 @@ npx skills add https://github.com/ruicsh/skills --skill commit
 
 | Skill | Description |
 | --- | --- |
-| [`commit`](./commit/SKILL.md) | Commit the working tree as logical Conventional Commits. |
-| [`review`](./review/SKILL.md) | Review changes across correctness, readability, architecture, security, and performance without editing files. |
+| [`commit`](./skills/commit/SKILL.md) | Commit the working tree as logical Conventional Commits. |
+| [`review`](./skills/review/SKILL.md) | Review changes across correctness, readability, architecture, security, and performance without editing files. |
+
+Skills live in `skills/<name>/SKILL.md`. Group related skills under a category (`skills/<category>/<name>/SKILL.md`) when the set grows.
 
 ## Dependencies
 
