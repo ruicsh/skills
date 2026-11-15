@@ -18,20 +18,29 @@ npx skills add https://github.com/ruicsh/skills --skill commit
 
 | Skill | Description |
 | --- | --- |
+| [`plan`](./skills/plan/SKILL.md) | Turn a spec into `tasks/plan.md` — ordered tasks with acceptance criteria, ready for `build`. |
 | [`build`](./skills/build/SKILL.md) | Implement a plan task-by-task under TDD, one commit per task. |
 | [`commit`](./skills/commit/SKILL.md) | Commit the working tree as logical Conventional Commits. |
 | [`review`](./skills/review/SKILL.md) | Review changes across correctness, readability, architecture, security, and performance without editing files. |
+
+Typical order: `plan` → `build` → `review` → `commit`.
 
 Skills live in `skills/<name>/SKILL.md`. Group related skills under a category (`skills/<category>/<name>/SKILL.md`) when the set grows.
 
 ## Dependencies
 
+`plan` builds on skills from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills):
+
+- [`planning-and-task-breakdown`](https://github.com/addyosmani/agent-skills) — always loaded by `plan`
+- [`spec-driven-development`](https://github.com/addyosmani/agent-skills) — loaded when no spec exists yet
+- [`interview-me`](https://github.com/addyosmani/agent-skills) — loaded when requirements are ambiguous
+- [`doubt-driven-development`](https://github.com/addyosmani/agent-skills) — loaded for high-risk plans
+
 `build` builds on skills from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills):
 
+- [`plan`](./skills/plan/SKILL.md) — loaded when `tasks/plan.md` is missing or stale
 - [`incremental-implementation`](https://github.com/addyosmani/agent-skills) — always loaded by `build`
 - [`test-driven-development`](https://github.com/addyosmani/agent-skills) — always loaded by `build`
-- [`planning-and-task-breakdown`](https://github.com/addyosmani/agent-skills) — loaded when `tasks/plan.md` must be generated
-- [`spec-driven-development`](https://github.com/addyosmani/agent-skills) — loaded when no spec exists yet
 - [`debugging-and-error-recovery`](https://github.com/addyosmani/agent-skills) — loaded when a test or build will not go green
 - [`doubt-driven-development`](https://github.com/addyosmani/agent-skills) — loaded before high-risk or irreversible tasks
 
@@ -44,7 +53,7 @@ Skills live in `skills/<name>/SKILL.md`. Group related skills under a category (
 Install them alongside this bundle:
 
 ```bash
-npx skills add addyosmani/agent-skills --skill incremental-implementation --skill test-driven-development --skill planning-and-task-breakdown --skill spec-driven-development --skill debugging-and-error-recovery --skill doubt-driven-development
+npx skills add addyosmani/agent-skills --skill planning-and-task-breakdown --skill spec-driven-development --skill interview-me --skill incremental-implementation --skill test-driven-development --skill debugging-and-error-recovery --skill doubt-driven-development
 ```
 
 Install the review dependencies:
