@@ -22,8 +22,9 @@ npx skills add https://github.com/ruicsh/skills --skill commit
 | [`build`](./skills/build/SKILL.md) | Implement a plan task-by-task under TDD, one commit per task. |
 | [`commit`](./skills/commit/SKILL.md) | Commit the working tree as logical Conventional Commits. |
 | [`review`](./skills/review/SKILL.md) | Review changes across correctness, readability, architecture, security, and performance without editing files. |
+| [`ship`](./skills/ship/SKILL.md) | Fan out to review, security, and test passes, then merge them into one go/no-go decision with a rollback plan. |
 
-Typical order: `plan` → `build` → `review` → `commit`.
+Typical order: `plan` → `build` → `review` → `ship` → `commit`.
 
 Skills live in `skills/<name>/SKILL.md`. Group related skills under a category (`skills/<category>/<name>/SKILL.md`) when the set grows.
 
@@ -50,6 +51,13 @@ Skills live in `skills/<name>/SKILL.md`. Group related skills under a category (
 - [`security-and-hardening`](https://github.com/addyosmani/agent-skills) — loaded for nontrivial security review
 - [`performance-optimization`](https://github.com/addyosmani/agent-skills) — loaded when performance is relevant
 
+`ship` builds on skills from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills):
+
+- [`shipping-and-launch`](https://github.com/addyosmani/agent-skills) — always loaded by `ship`
+- [`code-review-and-quality`](https://github.com/addyosmani/agent-skills) — given to the review subagent
+- [`security-and-hardening`](https://github.com/addyosmani/agent-skills) — given to the security subagent
+- [`test-driven-development`](https://github.com/addyosmani/agent-skills) — given to the test subagent
+
 Install them alongside this bundle:
 
 ```bash
@@ -60,6 +68,12 @@ Install the review dependencies:
 
 ```bash
 npx skills add addyosmani/agent-skills --skill code-review-and-quality --skill security-and-hardening --skill performance-optimization
+```
+
+Install the ship dependencies:
+
+```bash
+npx skills add addyosmani/agent-skills --skill shipping-and-launch --skill code-review-and-quality --skill security-and-hardening --skill test-driven-development
 ```
 
 ## License
