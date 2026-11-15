@@ -10,5 +10,5 @@
   "homepage": "https://github.com/ruicsh/skills",
   "repository": "https://github.com/ruicsh/skills",
   "license": "MIT",
-  "keywords": ["skills", "plan", "build", "commit", "review", "ship", "conventional-commits"]
+  "keywords": ["skills", "plan", "build", "commit", "review", "ship", "terse-voice", "conventional-commits"]
 }
