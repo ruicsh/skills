@@ -25,12 +25,15 @@ npx skills add https://github.com/ruicsh/skills --skill commit
 | [`review`](./skills/review/SKILL.md) | Review changes across correctness, readability, architecture, security, and performance without editing files. |
 | [`ship`](./skills/ship/SKILL.md) | Fan out to review, security, and test passes, then merge them into one go/no-go decision with a rollback plan. |
 | [`terse-voice`](./skills/terse-voice/SKILL.md) | Reply style: terse, answer first, every technical fact kept. |
+| [`minimal-change`](./skills/minimal-change/SKILL.md) | Write the smallest complete change — reuse first, scope the blast radius, never cut safety. Always on once loaded. |
 
 Typical order: `skill-router` (pick an entry point) → `plan` → `build` → `review` → `ship` → `commit`.
 
 Skills live in `skills/<name>/SKILL.md`. Group related skills under a category (`skills/<category>/<name>/SKILL.md`) when the set grows.
 
 ## Dependencies
+
+`minimal-change` adapts the reuse ladder from [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) (MIT).
 
 `plan` builds on skills from [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills):
 
