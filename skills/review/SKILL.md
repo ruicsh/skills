@@ -9,6 +9,8 @@ Review only — do not edit, stage, commit, or otherwise modify files. Report fi
 
 Scope: the paths or diff the user names. If empty, review the staged and unstaged changes (`git diff HEAD`).
 
+Read beyond the diff: open the files the change touches, then its callers, tests, config, and exports. A changed signature, field, or return shape can break untouched code that the diff never shows. Flag those breakages even when the broken file is outside the diff.
+
 Cover all five axes:
 
 1. **Correctness** — Matches the spec? Edge cases handled? Tests adequate?
