@@ -16,7 +16,7 @@ Pick one entry per task. Load the skill with the `skill` tool. Re-route when the
 | Code review | `review` (wraps `code-review-and-quality`) |
 | Refactor / simplify | `code-simplification` |
 | API or interface design | `api-and-interface-design` |
-| UI work | `frontend-ui-engineering` |
+| UI work | `impeccable`, then `frontend-ui-engineering` |
 | Security-sensitive change | `security-and-hardening` |
 | Performance issue | `performance-optimization` |
 | Release / deploy | `ship` (fan-out, then go/no-go + rollback). `shipping-and-launch` holds the checklist alone. |
