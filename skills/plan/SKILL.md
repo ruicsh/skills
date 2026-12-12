@@ -1,10 +1,11 @@
 ---
 name: plan
-description: Turns a spec into `tasks/plan.md` — ordered tasks with acceptance criteria, sized for the `build` skill. Use when the user says "plan", "make a plan", "break this into tasks", or "what are the steps". Use before implementation when the work spans more than one file or session. Writes the plan only; never implements.
+description: Turns a spec into `tasks/plan.md` — ordered tasks with acceptance criteria, sized for the `build` skill. Use when the user asks to plan a specified change, break a spec into tasks, or asks for the steps for scoped work spanning multiple files or sessions. Writes the plan only; never implements.
 ---
 
 Load `planning-and-task-breakdown` for the decomposition. This skill owns the **output format**; that skill owns the
-method. Do not restate its heuristics, and do not write code, tests, or source changes.
+method. Do not restate its heuristics, and do not write code, tests, or source changes. If it (or any skill this
+skill loads) is not installed, say so once and proceed without it; never improvise its content.
 
 The result is consumed by the `build` skill. Read its expectations before writing: unchecked boxes, acceptance criteria
 per task, dependency order.
@@ -19,10 +20,11 @@ per task, dependency order.
 4. **Flag risk.** Any task touching auth, permissions, payments, destructive migrations, deploys, or secrets is marked
    high risk. Say so in the plan instead of letting `build` hit it mid-flight. Load `doubt-driven-development` for
    high-risk plans.
-5. **Write `tasks/plan.md`,** then present it and stop.
+5. **Write `tasks/plan.md`,** recording `Source spec:` and `Spec hash:` (sha256 of the spec file, e.g.
+   `shasum -a 256 <spec>`) at the top, then present it and stop.
 
-If `tasks/plan.md` exists, reuse it only when its `Source spec:` line matches the selected spec. Otherwise ask before
-replacing it.
+If `tasks/plan.md` exists, reuse it only when both its `Source spec:` path and `Spec hash:` match the current spec
+file (recompute the hash; a legacy plan without a hash counts as stale). Otherwise ask before replacing it.
 
 Do not commit on your own. `build` lands the plan as its own commit before execution. Commit only when the user
 explicitly asks, then use the `commit` skill.
@@ -31,6 +33,7 @@ explicitly asks, then use the `commit` skill.
 
 ```
 Source spec: <path>
+Spec hash: <sha256 of the Source spec file>
 
 # <Change title>
 
