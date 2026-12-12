@@ -3,11 +3,11 @@ name: review
 description: Reviews code changes across correctness, readability, architecture, security, and performance. Use when asked to review a diff or PR without modifying files.
 ---
 
-Load the `code-review-and-quality` skill.
+Load the `code-review-and-quality` skill. If it is not installed, say so once and apply the five axes below directly; do not improvise its other content.
 
 Review only — do not edit, stage, commit, or otherwise modify files. Report findings and let the user apply fixes.
 
-Scope: the paths or diff the user names. If empty, review the staged and unstaged changes (`git diff HEAD`).
+Scope: the paths or diff the user names. If empty, review staged and unstaged changes plus untracked files (`git status --porcelain`, `git diff HEAD`, and untracked contents — `git diff` alone misses new files).
 
 Read beyond the diff: open the files the change touches, then its callers, tests, config, and exports. A changed signature, field, or return shape can break untouched code that the diff never shows. Flag those breakages even when the broken file is outside the diff.
 
