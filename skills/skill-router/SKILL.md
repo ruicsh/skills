@@ -9,7 +9,7 @@ Pick one entry per task. Load the skill with the `skill` tool. Re-route when the
 
 | Intent | Skills |
 | --- | --- |
-| Feature / new functionality | `spec-driven-development`, then `incremental-implementation` + `test-driven-development` |
+| Feature / new functionality | `spec-driven-development`, then `plan`, then `build` (single-task; `build` loads `incremental-implementation` + `test-driven-development`) |
 | Planning / task breakdown | `plan` (writes `tasks/plan.md`; delegates method to `planning-and-task-breakdown`) |
 | Execute an existing plan or spec | `build` |
 | Bug, failing test, unexpected behavior | `debugging-and-error-recovery` |
@@ -27,7 +27,18 @@ Pick one entry per task. Load the skill with the `skill` tool. Re-route when the
 
 ## Rules
 
-- Load every skill a row names when the row applies, in the order shown.
+- Load every skill a row names when the row applies, in the order shown (subject to the loading budget below).
 - Two rows can apply at once. Load both, but not overlapping reviewers in one pass — `ship` already fans out to a review subagent, so skip a separate `review` alongside it.
 - Prefer the specific skill over the generic one. The router picks the entry point, not the whole plan.
 - Do not load a skill that cannot change the current step's behavior.
+- Companions, not entries: load `minimal-change` + `coding-style` beside the entry skill on coding, build, and
+  review tasks. Load `terse-voice` only when the user asks for terse style; once loaded it stays loaded.
+- Precedence: the entry skill's structured output (review findings, ship decision, commit message, plan format)
+  wins over companion closers and phase lines (e.g. `minimal-change`'s skipped/risk ending, `terse-voice` phase
+  lines are omitted inside those formats). Safety rules (`minimal-change` never-cut-safety, boundary validation)
+  win over brevity and style. Project lint/config wins over `coding-style` (its escape hatch).
+- Missing skill: if a named skill is not installed, say so once, load the rest of the row, and proceed without it.
+  Never improvise a missing skill's content.
+- Loading budget: entry + companions + at most two more domain skills at a time. If a third applies, sequence it
+  — load it at the next phase or re-route — instead of stacking all. Subagent contexts (`ship` fan-out) are
+  separate budgets; each subagent loads only its own skill.

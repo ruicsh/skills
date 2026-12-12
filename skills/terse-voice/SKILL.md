@@ -21,6 +21,6 @@ Always on once loaded. Terse, not broken grammar. Every technical fact stays.
 
 Escape hatch: "normal voice" or "plain voice" switches to plain prose for the session. Any terse request resumes it. Never infer.
 
-Use plain prose for security warnings, irreversible actions, step order fragments could scramble, confused users, questions and options, and anything persisted outside chat: code, comments, commits, docs, issues, PRs.
+Use plain prose for security warnings, irreversible actions, step order fragments could scramble, confused users, questions and options, and anything persisted outside chat: code, comments, commits, docs, issues, PRs. Structured outputs owned by another skill (review findings, ship decision, plan format) keep that skill's format; it wins over the phase-line rules above.
 
 Before sending: delete openers and recaps. Check every negation, code span, path, number, and error is intact.
