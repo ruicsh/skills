@@ -38,16 +38,16 @@ Before writing any message, read the repo's conventions: `git log --oneline -10`
        - `test` — adding missing tests or correcting existing tests
        - `revert` — revert of an earlier commit
      - **Scope** — the directory/module/area touched (e.g. `api`, `db`, `auth`, `ui`)
-     - **Description** — short imperative sentence, no period, 72 characters or less
+     - **Description** — short imperative sentence, no period, 72 characters or less (subject only; body/footer lines ≤100, see Rules)
      - **Breaking change** — add `!` before the colon (`feat(api)!: ...`) or a `BREAKING CHANGE:` footer
      - **Body** — a terse, concise bullet list of the tasks in the commit, one short line each. No heading, no blank-line preamble, no prose paragraphs.
-     - **Footer** — optional; use `Token: value` so Git reads it as a trailer — `Fixes <issue>` (closes), `Refs <issue>` (links), or `BREAKING CHANGE: <impact>`
+     - **Footer** — optional; keyword lines `Fixes #<issue>` (closes) or `Refs #<issue>` (links), or trailer `Token: value` such as `BREAKING CHANGE: <impact>`
      - **Example**
 
        ```
        feat(zsh): add fzf integration for git log
 
-       - add fzf binding for git log
+       - wire Ctrl-R to the fzf picker widget
        - fall back to plain log when fzf is missing
        ```
 
@@ -63,8 +63,8 @@ Before writing any message, read the repo's conventions: `git log --oneline -10`
 - Do NOT push. Commit only.
 - Do NOT rewrite history on your own. Never amend a commit that has been pushed. Amend only the latest unpushed commit, and only when the user explicitly asks.
 - If there are no changes to commit, say so.
-- Follow the repo's existing commit style (lowercase `type(scope): description`).
-- The body is always a plain bullet list of terse tasks — never a heading, never prose.
+- Follow the repo's existing commit style (lowercase `type(scope): description`). Repo conventions win over this skill wherever they differ, including body format.
+- Where the repo style does not specify a body format, the body is a plain bullet list of terse tasks — never a heading, never prose.
 - Never stage secrets (`.env`, `credentials.json`, private keys).
 - Never put customer/org names, emails, support-ticket contents, secrets, or PII in the message — describe the technical symptom instead.
 - Do NOT use `--no-verify`. If a hook fails, fix it and commit again — do not amend.
