@@ -26,6 +26,7 @@ npx skills add https://github.com/ruicsh/skills --skill commit
 | [`ship`](./skills/ship/SKILL.md) | Fan out to review, security, and test passes, then merge them into one go/no-go decision with a rollback plan. |
 | [`terse-voice`](./skills/terse-voice/SKILL.md) | Reply style: terse, answer first, every technical fact kept. |
 | [`minimal-change`](./skills/minimal-change/SKILL.md) | Write the smallest complete change — reuse first, scope the blast radius, never cut safety. Always on once loaded. |
+| [`coding-style`](./skills/coding-style/SKILL.md) | Terse, explicit coding style in any language — destructuring, single-object args, named types, no nested calls, dumb returns. TypeScript examples where language-specific. Always on once loaded. |
 
 Typical order: `skill-router` (pick an entry point) → `plan` → `build` → `review` → `ship` → `commit`.
 
