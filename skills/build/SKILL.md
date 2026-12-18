@@ -69,3 +69,13 @@ Every task still earns a passing test and its own commit. Verification never get
 
    Resume with `build auto` after the blocker is resolved.
 7. **Summarize:** tasks completed, tests added, commits made, anything skipped or flagged.
+
+Example:
+
+```text
+Task: T1 — Add reset-token expiry validation
+RED: reset.test.ts fails for expired and valid tokens
+GREEN: reset.ts validates expiry and both tests pass
+Commit: fix(auth): reject expired reset tokens
+Plan: T1 checked
+```
