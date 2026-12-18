@@ -20,8 +20,9 @@ per task, dependency order.
 4. **Flag risk.** Any task touching auth, permissions, payments, destructive migrations, deploys, or secrets is marked
    high risk. Say so in the plan instead of letting `build` hit it mid-flight. Load `doubt-driven-development` for
    high-risk plans.
-5. **Write `tasks/plan.md`,** recording `Source spec:` and `Spec hash:` (sha256 of the spec file, e.g.
-   `shasum -a 256 <spec>`) at the top, then present it and stop.
+5. **Write `tasks/plan.md`,** recording `Source spec:` and `Spec hash:` (SHA-256 of the spec file) at the top,
+   then present it and stop. On macOS/Linux use `shasum -a 256 <spec>`; on Windows use
+   `(Get-FileHash -Algorithm SHA256 <spec>).Hash`.
 
 If `tasks/plan.md` exists, reuse it only when both its `Source spec:` path and `Spec hash:` match the current spec
 file (recompute the hash; a legacy plan without a hash counts as stale). Otherwise ask before replacing it.
@@ -41,6 +42,20 @@ Spec hash: <sha256 of the Source spec file>
   - Acceptance: <observable outcome a test or command can check>
   - Files: <expected paths>
   - Risk: normal | high — <reason>
+```
+
+Example:
+
+```
+Source spec: spec/password-reset.md
+Spec hash: <sha256 of the Source spec file>
+
+# Password reset
+
+- [ ] T1 — Add reset-token expiry validation
+  - Acceptance: Expired tokens return 410 and valid tokens return 200
+  - Files: src/auth/reset.ts, src/auth/reset.test.ts
+  - Risk: high — authentication and account access
 ```
 
 Rules:
