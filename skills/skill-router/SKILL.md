@@ -10,6 +10,8 @@ Pick one entry per task. Load the skill with the `skill` tool. Re-route when the
 | Intent | Skills |
 | --- | --- |
 | Feature / new functionality | `spec-driven-development`, then `plan`, then `build` (single-task; `build` loads `incremental-implementation` + `test-driven-development`) |
+| Angular overlay | `angular-developer`, then `coding-style-angular` (plus `coding-style` and `minimal-change`), beside the intent entry — never in place of it |
+| React overlay | `react-best-practices`, then `coding-style-react` (plus `coding-style` and `minimal-change`), beside the intent entry — never in place of it |
 | Planning / task breakdown | `plan` (writes `tasks/plan.md`; delegates method to `planning-and-task-breakdown`) |
 | Execute an existing plan or spec | `build` |
 | Bug, failing test, unexpected behavior | `debugging-and-error-recovery` |
