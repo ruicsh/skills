@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ruicsh-skills",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "Personal agent skills for routing work to the right workflow, planning, implementing plans task-by-task, committing work, reviewing changes, gating a release, and coding style.",
   "author": {
     "name": "ruicsh",
@@ -10,5 +10,19 @@
   "homepage": "https://github.com/ruicsh/skills",
   "repository": "https://github.com/ruicsh/skills",
   "license": "MIT",
-  "keywords": ["skills", "skill-router", "plan", "build", "commit", "review", "ship", "terse-voice", "minimal-change", "coding-style", "conventional-commits"]
+  "keywords": [
+    "skills",
+    "skill-router",
+    "plan",
+    "build",
+    "commit",
+    "review",
+    "ship",
+    "terse-voice",
+    "minimal-change",
+    "coding-style",
+    "coding-style-angular",
+    "coding-style-react",
+    "conventional-commits"
+  ]
 }
