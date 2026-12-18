@@ -22,3 +22,13 @@ Cover all five axes:
 Label each finding Critical / Required / Optional / Nit and cite `file:line`.
 
 Format: one line per finding — `location` — problem — fix. No preamble, no recap, no restating the diff. Group under the axis it belongs to, findings first, summary last only if asked.
+
+Example:
+
+```markdown
+### Correctness
+- `src/auth/reset.ts:42` — Critical — Expired reset tokens remain accepted — Check expiry before the token lookup succeeds.
+
+### Security
+- `src/auth/reset.ts:58` — Required — The reset response reveals whether an account exists — Return a generic response for all account states.
+```
