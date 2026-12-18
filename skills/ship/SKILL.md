@@ -7,8 +7,9 @@ Load the `shipping-and-launch` skill. If it is not installed, say so once and ap
 directly; do not improvise its checklists. That skill owns the pre-launch checklist, rollout stages, error budget,
 and rollback method; this skill owns the fan-out, the merge, and the decision format. Do not restate its checklists.
 
-Scope: the paths, branch, diff, or release the user names. If empty, use the staged changes, then the most recent
-commits.
+Scope: the paths, branch, diff, or release the user names. If empty, use `git status --porcelain`,
+`git diff HEAD`, and untracked file contents (excluding secret, binary, and oversized files — never
+read `.env*` or credential files). If those contain no changes, use the most recent commits.
 
 ## Phase A — parallel fan-out
 
@@ -67,6 +68,29 @@ Produce a single output:
 - [review]
 - [security]
 - [tests]
+```
+
+Example:
+
+```markdown
+## Ship Decision: NO-GO
+
+### Blockers (must fix before ship)
+- [security: reset tokens remain valid after password change, src/auth/reset.ts:58]
+
+### Recommended fixes (should fix before ship)
+- none
+
+### Acknowledged risks (shipping anyway)
+- none — decision is NO-GO
+
+### Rollback plan
+- Trigger conditions: login failures or reset attempts succeed after password change
+- Procedure: revert release commit and restore the previous auth deployment
+- Recovery time objective: 10 minutes
+
+### Specialist reports (full)
+- review, security, and test reports attached
 ```
 
 ## Rules
